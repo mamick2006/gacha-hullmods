@@ -14,6 +14,7 @@ import com.fs.starfarer.api.util.Misc;
 
 import gacha_hullmods.GachaHullmodInstructions;
 import gacha_hullmods.GachaStrings;
+import gacha_hullmods.IvRange;
 
 final class IvRows extends BaseCustomUIPanelPlugin {
 
@@ -50,7 +51,7 @@ final class IvRows extends BaseCustomUIPanelPlugin {
     return FIFTHS[FIFTHS.length - 1];
   }
 
-  static void add(TooltipMakerAPI tooltip, float width, int[] ivs, float pad) {
+  static void add(TooltipMakerAPI tooltip, float width, int[] ivs, int range, float pad) {
     String[] labels = labels();
     int n = Math.min(ivs.length, labels.length);
     int max = (int) GachaHullmodInstructions.MAX_IV;
@@ -58,12 +59,12 @@ final class IvRows extends BaseCustomUIPanelPlugin {
     Color[] colours = new Color[n];
     float longestLabel = 0f;
     for (int i = 0; i < n; i++) {
-      values[i] = IvBar.signed(ivs[i]);
+      values[i] = IvBar.signed(IvRange.percent(ivs[i], range));
       colours[i] = colour(ivs[i]);
       longestLabel = Math.max(longestLabel, tooltip.computeStringWidth(labels[i]));
     }
-    float widestValue = Math.max(tooltip.computeStringWidth(IvBar.signed(max)),
-        tooltip.computeStringWidth(IvBar.signed((int) GachaHullmodInstructions.MIN_IV)));
+    float widestValue = Math.max(tooltip.computeStringWidth(IvBar.signed(range)),
+        tooltip.computeStringWidth(IvBar.signed(-range)));
     float valueRight = width - IvBar.TRACK - VALUE_GAP;
     float valueW = Math.max(VALUE_W, widestValue + MARGIN);
     float labelW = longestLabel + MARGIN;

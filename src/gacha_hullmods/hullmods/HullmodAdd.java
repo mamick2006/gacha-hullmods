@@ -21,6 +21,7 @@ import com.fs.starfarer.api.ui.TooltipMakerAPI;
 import gacha_hullmods.GachaHullmodInstructions;
 import gacha_hullmods.GachaHullmodInstructions.Need;
 import gacha_hullmods.GachaStrings;
+import gacha_hullmods.IvRange;
 import gacha_hullmods.Registry;
 import liminal.instructions.Instruction;
 import liminal.instructions.Instruction.Group;
@@ -214,9 +215,9 @@ public class HullmodAdd extends BaseHullMod implements HullModFleetEffect {
     if (index == 5)
       return "<1%";
     if (index == 6)
-      return GachaHullmodInstructions.MIN_IV + "%";
+      return IvBar.signed(-ivRange());
     if (index == 7)
-      return GachaHullmodInstructions.MAX_IV + "%";
+      return ivRange() + "%";
     if (index == 8)
       return (int) (SECOND_EFFECT_CHANCE * 100f) + "%";
     return null;
@@ -234,6 +235,19 @@ public class HullmodAdd extends BaseHullMod implements HullModFleetEffect {
       probabilities[i] /= sum;
     }
     return probabilities;
+  }
+
+  public static int ivRange() {
+    if (Global.getSettings() == null) {
+      return IvRange.DEFAULT;
+    }
+    if (Global.getSettings().getModManager().isModEnabled("lunalib")) {
+      Integer luna = LunaSettings.getInt("gacha_hullmods", IvRange.KEY);
+      if (luna != null) {
+        return IvRange.clamp(luna.intValue());
+      }
+    }
+    return IvRange.clamp(Global.getSettings().getSettingsJSON().optInt(IvRange.KEY, IvRange.DEFAULT));
   }
 
   private static float rarityWeight(String key, float fallback) {

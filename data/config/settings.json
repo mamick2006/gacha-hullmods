@@ -10,6 +10,10 @@
   # The removal cost as a fraction of the ship's base value. The LunaLib setting
   # of the same id overrides it when LunaLib is enabled.
   "gacha_remove_cost_frac": 0.3,
+  # The most an IV can raise or lower a ship's stat, in percent, from 1 to 45.
+  # Changing it also scales the IVs of ships already rolled. The LunaLib setting
+  # of the same id overrides it when LunaLib is enabled.
+  "gacha_iv_range": 30,
   # In a Survival Mode game, multiply the removal cost by gacha_survival_fee_mult.
   # The LunaLib setting of the same id overrides gacha_survival_adjustments when
   # LunaLib is enabled. The multiplier is read from this file only.

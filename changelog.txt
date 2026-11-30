@@ -1,3 +1,8 @@
+v3.0.2
+Save compatible. Can be added to existing saves.
+
+- Added an IV Range setting.
+
 v3.0.1
 Save compatible. Can be added to existing saves.
 

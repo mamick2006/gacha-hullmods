@@ -20,6 +20,7 @@ import com.fs.starfarer.api.util.Pair;
 
 import gacha_hullmods.GachaHullmodInstructions;
 import gacha_hullmods.GachaStrings;
+import gacha_hullmods.IvRange;
 import gacha_hullmods.Registry;
 import liminal.instructions.Instruction;
 import liminal.instructions.Instruction.Group;
@@ -63,6 +64,10 @@ public class Hullmod extends BaseHullMod {
       return;
     }
     int[] ivs = GachaHullmodInstructions.decodeIVs(pair.two);
+    int range = HullmodAdd.ivRange();
+    for (int i = 0; i < ivs.length; i++) {
+      ivs[i] = IvRange.percent(ivs[i], range);
+    }
     stats.getHullBonus().modifyMult(id, 1 + ivs[0] * 0.01f);
     stats.getBallisticWeaponDamageMult().modifyMult(id, 1 + ivs[1] * 0.01f);
     stats.getArmorBonus().modifyMult(id, 1 + ivs[2] * 0.01f);
@@ -188,7 +193,7 @@ public class Hullmod extends BaseHullMod {
     addEffect(tooltip, hullSize, Registry.getInstance().getSecondaryFromRegistry(memberId), true);
 
     tooltip.addSectionHeading(GachaStrings.get("ivs_heading"), Alignment.MID, HEADING_PAD);
-    IvRows.add(tooltip, width, GachaHullmodInstructions.decodeIVs(pair.two), ROWS_PAD);
+    IvRows.add(tooltip, width, GachaHullmodInstructions.decodeIVs(pair.two), HullmodAdd.ivRange(), ROWS_PAD);
 
     boolean canPay = HullmodRemove.canPay(hull);
     HullmodRemove.addCostLine(tooltip, hull, COST_PAD, HullmodRemove.feeColour(canPay));
